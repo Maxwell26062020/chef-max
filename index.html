@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chef Max</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123D2A">
+<meta name="apple-mobile-web-app-title" content="Chef Max">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;background:#123D2A;color:#fff;font:17px/1.5 system-ui,sans-serif}
+img{width:112px;border-radius:26px}
+h1{margin:0;font-size:28px}
+p{margin:0;max-width:20em;color:#C9DDD1}
+a{background:#fff;color:#123D2A;font-weight:700;text-decoration:none;border-radius:99px;padding:14px 28px}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<h1>Chef Max</h1>
+<p id="aide">Pour installer l’icône : touche Partager dans Safari, puis « Sur l’écran d’accueil ».</p>
+<a id="go" href="https://claude.ai/artifact/Erbb3W8LZDJvjNcUdTgGJj">Ouvrir mes recettes</a>
+<script>
+// Première visite : on reste ici pour pouvoir ajouter l'icône. Ensuite (ou depuis l'icône) : ouverture directe.
+// Adresse avec #installer : on reste toujours sur cette page.
+(function(){
+  var go=document.getElementById('go').href,seen=false;
+  try{seen=localStorage.getItem('chefmax')==='1';localStorage.setItem('chefmax','1')}catch(e){}
+  if(location.hash!=='#installer'&&(seen||navigator.standalone)){document.getElementById('aide').textContent='Ouverture de tes recettes…';location.replace(go)}
+})();
+</script>
+</body>
+</html>
